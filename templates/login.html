@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | FoodieBot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page">
+
+<div class="login-bg-orbs">
+  <span></span><span></span><span></span>
+</div>
+
+<div class="login-container">
+  <div class="login-illustration">
+    <img src="/static/logo 1.PNG" alt="FoodieBot" class="chef-image">
+    <h2 class="illustration-title">Welcome to FoodieBot!</h2>
+    <p class="illustration-text">Your personal AI cooking assistant for discovering delicious recipes from around the world.</p>
+    <div class="illustration-features">
+      <div class="illus-feat"><span class="illus-feat-icon">🍽️</span>40+ Curated Recipes</div>
+      <div class="illus-feat"><span class="illus-feat-icon">🤖</span>AI-Powered Chatbot</div>
+      <div class="illus-feat"><span class="illus-feat-icon">❤️</span>Save Your Favorites</div>
+      <div class="illus-feat"><span class="illus-feat-icon">🌍</span>4 World Cuisines</div>
+    </div>
+  </div>
+
+  <div class="login-forms">
+    <div class="form-logo">
+      <img src="/static/logo 1.PNG" alt="FoodieBot">
+      <h1>FoodieBot</h1>
+    </div>
+
+    <div class="form-tabs">
+      <button class="tab-btn active" id="loginTab">Login</button>
+      <button class="tab-btn" id="registerTab">Register</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="auth-form active" id="loginForm">
+      <h2 class="form-title">Welcome Back!</h2>
+      <p class="form-subtitle">Login to continue your culinary journey</p>
+      <div id="loginServerError" style="color:#f87171;font-size:0.85rem;margin-bottom:14px;min-height:18px;text-align:center"></div>
+
+    <!-- Login method toggle -->
+    <div style="display:flex;gap:8px;margin-bottom:16px;">
+      <button type="button" id="loginByEmailBtn" onclick="switchLoginMethod('email')"
+        style="flex:1;padding:8px;border-radius:8px;border:2px solid #f97316;background:#f97316;color:#fff;font-weight:600;cursor:pointer;font-size:0.85rem;">📧 Email</button>
+      <button type="button" id="loginByPhoneBtn" onclick="switchLoginMethod('phone')"
+        style="flex:1;padding:8px;border-radius:8px;border:2px solid #e5e7eb;background:transparent;color:#6b7280;font-weight:600;cursor:pointer;font-size:0.85rem;">📱 Phone</button>
+    </div>
+
+    <div class="input-group" id="loginEmailGroup">
+      <label for="loginEmail">Email Address</label>
+      <div class="input-wrapper">
+        <span class="input-icon">📧</span>
+        <input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="email">
+      </div>
+      <span class="error-message" id="loginEmailError"></span>
+    </div>
+    <div class="input-group" id="loginPhoneGroup" style="display:none;">
+      <label for="loginPhone">Phone Number</label>
+      <div class="input-wrapper">
+        <span class="input-icon">📱</span>
+        <input type="tel" id="loginPhone" placeholder="Enter 10-digit phone number" maxlength="10" autocomplete="tel">
+      </div>
+      <span class="error-message" id="loginPhoneError"></span>
+    </div>
+      <div class="input-group">
+        <label for="loginPassword">Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
+          <button type="button" class="toggle-password" onclick="togglePwd('loginPassword',this)">👁️</button>
+        </div>
+        <span class="error-message" id="loginPasswordError"></span>
+      </div>
+      <div class="form-options">
+        <label class="checkbox-label"><input type="checkbox" id="rememberMe"> Remember Me</label>
+        <a href="#" class="forgot-password">Forgot Password?</a>
+      </div>
+      <button type="button" class="submit-btn" onclick="handleLogin()"><span>Login</span><span class="btn-arrow">→</span></button>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="auth-form" id="registerForm">
+      <h2 class="form-title">Create Account</h2>
+      <p class="form-subtitle">Join FoodieBot and start cooking!</p>
+      <div id="regServerError" style="color:#f87171;font-size:0.85rem;margin-bottom:14px;min-height:18px;text-align:center"></div>
+      <div class="input-group">
+        <label for="registerName">Full Name</label>
+        <div class="input-wrapper">
+          <span class="input-icon">👤</span>
+          <input type="text" id="registerName" placeholder="Enter your full name" autocomplete="name">
+        </div>
+        <span class="error-message" id="registerNameError"></span>
+      </div>
+        <div class="input-group">
+    <label for="registerEmail">Email Address</label>
+    <div class="input-wrapper">
+      <span class="input-icon">📧</span>
+      <input type="email" id="registerEmail" placeholder="Enter your email" autocomplete="email">
+    </div>
+    <span class="error-message" id="registerEmailError"></span>
+  </div>
+  <div class="input-group">
+    <label for="registerPhone">Phone Number</label>
+    <div class="input-wrapper">
+      <span class="input-icon">📱</span>
+      <input type="tel" id="registerPhone" placeholder="Enter 10-digit phone number" maxlength="10" autocomplete="tel">
+    </div>
+    <span class="error-message" id="registerPhoneError"></span>
+  </div>
+  <div class="input-group">
+    <label for="registerPassword">Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="registerPassword" placeholder="Create a password (min 6 chars)" autocomplete="new-password">
+          <button type="button" class="toggle-password" onclick="togglePwd('registerPassword',this)">👁️</button>
+        </div>
+        <span class="error-message" id="registerPasswordError"></span>
+      </div>
+      <div class="input-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="confirmPassword" placeholder="Confirm your password" autocomplete="new-password">
+          <button type="button" class="toggle-password" onclick="togglePwd('confirmPassword',this)">👁️</button>
+        </div>
+        <span class="error-message" id="confirmPasswordError"></span>
+      </div>
+      <div class="form-options">
+        <label class="checkbox-label"><input type="checkbox" id="agreeTerms"> I agree to Terms &amp; Privacy Policy</label>
+      </div>
+      <button type="button" class="submit-btn" onclick="handleRegister()"><span>Create Account</span><span class="btn-arrow">→</span></button>
+      
+    </div>
+
+    <div class="back-link"><a href="/">← Back to Home</a></div>
+  </div>
+</div>
+
+<script>
+  // Tab switching
+document.getElementById('loginTab').addEventListener('click', function() {
+  this.classList.add('active'); document.getElementById('registerTab').classList.remove('active');
+  document.getElementById('loginForm').classList.add('active'); document.getElementById('registerForm').classList.remove('active');
+});
+document.getElementById('registerTab').addEventListener('click', function() {
+  this.classList.add('active'); document.getElementById('loginTab').classList.remove('active');
+  document.getElementById('registerForm').classList.add('active'); document.getElementById('loginForm').classList.remove('active');
+});
+
+// Enter key support
+['loginEmail','loginPhone','loginPassword'].forEach(id => {
+  document.getElementById(id)?.addEventListener('keypress', e => { if(e.key==='Enter') handleLogin(); });
+});
+['registerName','registerEmail','registerPhone','registerPassword','confirmPassword'].forEach(id => {
+  document.getElementById(id)?.addEventListener('keypress', e => { if(e.key==='Enter') handleRegister(); });
+});
+
+// Allow digits only in phone fields
+['loginPhone','registerPhone'].forEach(id => {
+  document.getElementById(id)?.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '');
+  });
+});
+
+function togglePwd(id, btn) {
+  const inp = document.getElementById(id);
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  btn.textContent = inp.type === 'password' ? '👁️' : '🙈';
+}
+
+// Switch login method between email and phone
+let loginMethod = 'email';
+function switchLoginMethod(method) {
+  loginMethod = method;
+  const emailGroup = document.getElementById('loginEmailGroup');
+  const phoneGroup = document.getElementById('loginPhoneGroup');
+  const emailBtn   = document.getElementById('loginByEmailBtn');
+  const phoneBtn   = document.getElementById('loginByPhoneBtn');
+  if (method === 'email') {
+    emailGroup.style.display = '';  phoneGroup.style.display = 'none';
+    emailBtn.style.cssText = 'flex:1;padding:8px;border-radius:8px;border:2px solid #f97316;background:#f97316;color:#fff;font-weight:600;cursor:pointer;font-size:0.85rem;';
+    phoneBtn.style.cssText = 'flex:1;padding:8px;border-radius:8px;border:2px solid #e5e7eb;background:transparent;color:#6b7280;font-weight:600;cursor:pointer;font-size:0.85rem;';
+  } else {
+    phoneGroup.style.display = '';  emailGroup.style.display = 'none';
+    phoneBtn.style.cssText = 'flex:1;padding:8px;border-radius:8px;border:2px solid #f97316;background:#f97316;color:#fff;font-weight:600;cursor:pointer;font-size:0.85rem;';
+    emailBtn.style.cssText = 'flex:1;padding:8px;border-radius:8px;border:2px solid #e5e7eb;background:transparent;color:#6b7280;font-weight:600;cursor:pointer;font-size:0.85rem;';
+  }
+  ['loginEmailError','loginPhoneError','loginPasswordError','loginServerError'].forEach(id => {
+    document.getElementById(id).textContent = '';
+  });
+}
+
+async function handleLogin() {
+  const pwd = document.getElementById('loginPassword').value;
+  let valid = true, payload = { password: pwd };
+  ['loginServerError','loginEmailError','loginPhoneError','loginPasswordError'].forEach(id => {
+    document.getElementById(id).textContent = '';
+  });
+  if (loginMethod === 'email') {
+    const email = document.getElementById('loginEmail').value.trim();
+    if (!email.includes('@')) { document.getElementById('loginEmailError').textContent = 'Enter a valid email'; valid = false; }
+    payload.email = email;
+  } else {
+    const phone = document.getElementById('loginPhone').value.trim();
+    if (!/^\d{10}$/.test(phone)) { document.getElementById('loginPhoneError').textContent = 'Enter a valid 10-digit phone number'; valid = false; }
+    payload.phone = phone;
+  }
+  if (pwd.length < 6) { document.getElementById('loginPasswordError').textContent = 'Password too short'; valid = false; }
+  if (!valid) return;
+  const btn = document.querySelector('#loginForm .submit-btn');
+  btn.textContent = 'Logging in...'; btn.disabled = true;
+  try {
+    const res  = await fetch('/api/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      btn.textContent = '✅ Welcome back!';
+      setTimeout(() => window.location.href = '/profile', 600);
+    } else {
+      document.getElementById('loginServerError').textContent = data.error || 'Login failed';
+      btn.innerHTML = '<span>Login</span><span class="btn-arrow">→</span>'; btn.disabled = false;
+    }
+  } catch(e) {
+    document.getElementById('loginServerError').textContent = 'Connection error';
+    btn.innerHTML = '<span>Login</span><span class="btn-arrow">→</span>'; btn.disabled = false;
+  }
+}
+
+async function handleRegister() {
+  const name  = document.getElementById('registerName').value.trim();
+  const email = document.getElementById('registerEmail').value.trim();
+  const phone = document.getElementById('registerPhone').value.trim();
+  const pwd   = document.getElementById('registerPassword').value;
+  const cpwd  = document.getElementById('confirmPassword').value;
+  const agree = document.getElementById('agreeTerms').checked;
+  let valid = true;
+  ['regServerError','registerNameError','registerEmailError','registerPhoneError','registerPasswordError','confirmPasswordError'].forEach(id => {
+    document.getElementById(id).textContent = '';
+  });
+  if (name.length < 2)  { document.getElementById('registerNameError').textContent = 'Enter your full name'; valid = false; }
+  if (!email) { document.getElementById('registerEmailError').textContent = 'Email is required'; valid = false; }
+  if (!phone) { document.getElementById('registerPhoneError').textContent = 'Phone number is required'; valid = false; }
+  if (email && !email.includes('@')) { document.getElementById('registerEmailError').textContent = 'Enter a valid email'; valid = false; }
+  if (phone && !/^\d{10}$/.test(phone)) { document.getElementById('registerPhoneError').textContent = 'Phone must be exactly 10 digits'; valid = false; }
+  if (pwd.length < 6)   { document.getElementById('registerPasswordError').textContent = 'Minimum 6 characters'; valid = false; }
+  if (pwd !== cpwd)     { document.getElementById('confirmPasswordError').textContent = 'Passwords do not match'; valid = false; }
+  if (!agree)           { document.getElementById('regServerError').textContent = 'Please agree to the Terms'; valid = false; }
+  if (!valid) return;
+  const btn = document.querySelector('#registerForm .submit-btn');
+  btn.textContent = 'Creating account...'; btn.disabled = true;
+  try {
+    const res  = await fetch('/api/register', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name, email: email || null, phone: phone || null, password: pwd}) });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      btn.textContent = '✅ Account Created!';
+      setTimeout(() => window.location.href = '/profile', 600);
+    } else {
+      document.getElementById('regServerError').textContent = data.error || 'Registration failed';
+      btn.innerHTML = '<span>Create Account</span><span class="btn-arrow">→</span>'; btn.disabled = false;
+    }
+  } catch(e) {
+    document.getElementById('regServerError').textContent = 'Connection error';
+    btn.innerHTML = '<span>Create Account</span><span class="btn-arrow">→</span>'; btn.disabled = false;
+  }
+}
+
+function handleSocialLogin(provider) {
+  alert(`${provider} login coming soon! Please use email or phone registration for now.`);
+}
+</script>
+</body>
+</html>

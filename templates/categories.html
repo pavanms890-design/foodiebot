@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Categories | FoodieBot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="loading-screen" id="loadingScreen">
+  <div class="loader"><span class="chef-hat">👨‍🍳</span><div class="loading-text">FoodieBot</div><div class="loading-bar"><div class="loading-bar-inner"></div></div></div>
+</div>
+<header class="navbar" id="navbar">
+  <div class="nav-left"><img src="/static/logo 1.PNG" alt="FoodieBot" class="logo-img"><span class="logo-text">FoodieBot</span></div>
+  <div class="nav-center"><div class="search-container"><input type="text" id="navSearch" placeholder="Search recipes..."><span class="search-icon">🔍</span></div></div>
+  <nav class="nav-right">
+    <a href="/">Home</a><a href="/categories" class="active-link">Categories</a>
+    <a href="/recipes">Recipes</a><a href="/cuisines">Cuisines</a>
+    <a href="#about">About</a><a href="/profile" class="profile-link"><span>👤</span> Profile</a>
+  </nav>
+  <button class="mobile-menu-toggle" id="mobileMenuToggle"><span></span><span></span><span></span></button>
+</header>
+
+<section class="categories-hero">
+  <div><h1 class="page-title">Explore Categories</h1><p class="page-subtitle">Find the perfect recipe for every meal of the day</p></div>
+</section>
+
+<section class="categories-section">
+  <div class="container">
+    <div class="categories-grid">
+      <div class="category-card" data-category="breakfast">
+        <div class="category-image"><img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=800" alt="Breakfast"><div class="category-overlay"></div></div>
+        <div class="category-content">
+          <span class="category-icon">🌅</span>
+          <h2 class="category-title">Breakfast</h2>
+          <p class="category-description">Start your day with delicious morning recipes</p>
+          <div class="category-count">10 Recipes</div>
+        </div>
+        <div class="category-hover-effect"><button class="explore-btn">Explore Recipes →</button></div>
+      </div>
+      <div class="category-card" data-category="lunch">
+        <div class="category-image"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800" alt="Lunch"><div class="category-overlay"></div></div>
+        <div class="category-content">
+          <span class="category-icon">☀️</span>
+          <h2 class="category-title">Lunch</h2>
+          <p class="category-description">Perfect midday meals to keep you energized</p>
+          <div class="category-count">10 Recipes</div>
+        </div>
+        <div class="category-hover-effect"><button class="explore-btn">Explore Recipes →</button></div>
+      </div>
+      <div class="category-card" data-category="dinner">
+        <div class="category-image"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800" alt="Dinner"><div class="category-overlay"></div></div>
+        <div class="category-content">
+          <span class="category-icon">🌙</span>
+          <h2 class="category-title">Dinner</h2>
+          <p class="category-description">End your day with satisfying evening dishes</p>
+          <div class="category-count">10 Recipes</div>
+        </div>
+        <div class="category-hover-effect"><button class="explore-btn">Explore Recipes →</button></div>
+      </div>
+      <div class="category-card" data-category="desserts">
+        <div class="category-image"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800" alt="Desserts"><div class="category-overlay"></div></div>
+        <div class="category-content">
+          <span class="category-icon">🍰</span>
+          <h2 class="category-title">Desserts</h2>
+          <p class="category-description">Sweet treats and delightful desserts</p>
+          <div class="category-count">10 Recipes</div>
+        </div>
+        <div class="category-hover-effect"><button class="explore-btn">Explore Recipes →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="about">
+  <div class="footer-container">
+    <div class="footer-brand"><img src="/static/logo 1.PNG" alt="FoodieBot"><h3>FoodieBot</h3><p>Smart food recipe website powered by AI.</p><div class="social-links"><a href="#">📘</a><a href="#">📷</a><a href="#">🦅</a><a href="#">📺</a></div></div>
+    <div class="footer-links"><h4>Quick Links</h4><a href="/">Home</a><a href="/categories">Categories</a><a href="/recipes">Recipes</a><a href="/cuisines">Cuisines</a></div>
+    <div class="footer-contact"><h4>Contact</h4><p>📧 hello@foodiebot.in</p><p>📍 India</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 FoodieBot. All Rights Reserved.</p><p>BCA Academic Project</p></div>
+</footer>
+<button class="back-to-top" id="backToTop">↑</button>
+<script src="/static/script.js"></script>
+</body>
+</html>

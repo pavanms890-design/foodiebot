@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile | FoodieBot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="profile-page-body">
+<div class="loading-screen" id="loadingScreen">
+  <div class="loader"><span class="chef-hat">👨‍🍳</span><div class="loading-text">FoodieBot</div><div class="loading-bar"><div class="loading-bar-inner"></div></div></div>
+</div>
+<header class="navbar" id="navbar">
+  <div class="nav-left"><img src="/static/logo 1.PNG" alt="FoodieBot" class="logo-img"><span class="logo-text">FoodieBot</span></div>
+  <div class="nav-center"><div class="search-container"><input type="text" id="navSearch" placeholder="Search recipes..."><span class="search-icon">🔍</span></div></div>
+  <nav class="nav-right">
+    <a href="/">Home</a><a href="/categories">Categories</a>
+    <a href="/recipes">Recipes</a><a href="/cuisines">Cuisines</a>
+    <a href="#about">About</a><a href="/profile" class="profile-link active-link"><span>👤</span> Profile</a>
+  </nav>
+  <button class="mobile-menu-toggle" id="mobileMenuToggle"><span></span><span></span><span></span></button>
+</header>
+
+<section class="profile-hero" id="profileHero">
+  <div class="profile-avatar-wrap" id="profileAvatarWrap">
+    <div class="profile-avatar">
+      <span id="profileAvatarContent">👤</span>
+    </div>
+    <div class="avatar-upload-overlay">📷<span>Change Photo</span></div>
+    <input type="file" id="avatarInput" accept="image/*">
+  </div>
+  <h1 class="profile-name" id="profileName">Loading...</h1>
+  <p class="profile-email" id="profileEmail">...</p>
+  <div class="profile-stats">
+    <div class="stat"><div class="stat-num" id="favCount">0</div><div class="stat-label">Favorites</div></div>
+    <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Recipes</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Cuisines</div></div>
+  </div>
+  <button class="profile-logout-btn" id="logoutBtn">🚪 Logout</button>
+</section>
+
+<div class="profile-section">
+  <h2 class="profile-section-title">❤️ My Favorite Recipes</h2>
+  <div class="recipes-grid" id="favoritesGrid">
+    <div class="empty-state" style="grid-column:1/-1">
+      <span class="empty-icon">⏳</span>
+      <p>Loading your favorites...</p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer" id="about">
+  <div class="footer-container">
+    <div class="footer-brand"><img src="/static/logo 1.PNG" alt="FoodieBot"><h3>FoodieBot</h3><p>Smart food recipe website powered by AI.</p><div class="social-links"><a href="#">📘</a><a href="#">📷</a><a href="#">🦅</a><a href="#">📺</a></div></div>
+    <div class="footer-links"><h4>Quick Links</h4><a href="/">Home</a><a href="/categories">Categories</a><a href="/recipes">Recipes</a><a href="/cuisines">Cuisines</a></div>
+    <div class="footer-contact"><h4>Contact</h4><p>📧 hello@foodiebot.in</p><p>📍 India</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 FoodieBot. All Rights Reserved.</p><p>BCA Academic Project</p></div>
+</footer>
+<button class="back-to-top" id="backToTop">↑</button>
+<script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FoodieBot | Smart Food Recipe Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FoodieBot — AI-powered recipe discovery for every taste.">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loader">
+    <span class="chef-hat">👨‍🍳</span>
+    <div class="loading-text">Loading FoodieBot...</div>
+    <div class="loading-bar"><div class="loading-bar-inner"></div></div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-left">
+    <img src="/static/logo 1.PNG" alt="FoodieBot" class="logo-img">
+    <span class="logo-text">FoodieBot</span>
+  </div>
+  <div class="nav-center">
+    <div class="search-container">
+      <input type="text" id="navSearch" placeholder="Search recipes, ingredients..." aria-label="Search recipes">
+      <span class="search-icon">🔍</span>
+    </div>
+  </div>
+  <nav class="nav-right">
+    <a href="/" class="active-link">Home</a>
+    <a href="/categories">Categories</a>
+    <a href="/recipes">Recipes</a>
+    <a href="/cuisines">Cuisines</a>
+    <a href="#about">About</a>
+    <a href="/profile" class="profile-link"><span>👤</span> Profile</a>
+  </nav>
+  <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- HERO SLIDER -->
+<section class="hero" id="heroSlider">
+  <div class="hero-slides" id="heroSlidesWrap"></div>
+  <div class="hero-arrows">
+    <button class="hero-arrow" id="heroPrev">&#8249;</button>
+    <button class="hero-arrow" id="heroNext">&#8250;</button>
+  </div>
+  <div class="hero-controls" id="heroDots"></div>
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <p>Scroll</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <h2 class="section-title">Why FoodieBot?</h2>
+    <p class="section-subtitle">Everything you need to cook something extraordinary</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🤖</span>
+        <h3>AI-Powered Chat</h3>
+        <p>Ask anything about cooking and get instant smart answers from our Gemini AI-powered chatbot.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📚</span>
+        <h3>40+ Recipes</h3>
+        <p>Explore Indian, Italian, Chinese and Mexican recipes with step-by-step guides and videos.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">⚡</span>
+        <h3>Instant Search</h3>
+        <p>Find any recipe in seconds by name, ingredient, or cuisine type.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">❤️</span>
+        <h3>Save Favorites</h3>
+        <p>Heart your favorite recipes and access them anytime from your profile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHATBOT BUTTON -->
+<div class="chatbot-button" id="chatbotToggle" aria-label="Open FoodieBot Chat">
+  <span class="bot-icon">🤖</span>
+  <span class="notification-badge" id="notificationBadge">1</span>
+</div>
+
+<!-- CHATBOT POPUP -->
+<div class="chatbot-popup" id="chatbotPopup">
+  <div class="chatbot-header">
+    <div class="header-left">
+      <span class="bot-avatar">🤖</span>
+      <div class="header-info">
+        <span class="bot-name">FoodieBot AI</span>
+        <span class="bot-status"><span class="status-dot"></span>Online</span>
+      </div>
+    </div>
+    <button id="closeChatbot" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chatbot-messages" id="chatContainer">
+    <div class="message bot-message">
+      <div class="message-content">
+        <p>👋 Hi! I'm FoodieBot AI. Ask me anything about cooking or tell me what you're craving!</p>
+        <span class="time">Now</span>
+      </div>
+    </div>
+    <div class="quick-replies" id="quickReplies">
+      <button class="quick-reply-btn" data-message="Suggest a breakfast recipe">🌅 Breakfast</button>
+      <button class="quick-reply-btn" data-message="I want something spicy">🌶️ Spicy</button>
+      <button class="quick-reply-btn" data-message="Show me a quick dessert">🍰 Dessert</button>
+    </div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" id="userInput" placeholder="Ask me anything about food..." aria-label="Chat message">
+    <button id="sendBtn" disabled aria-label="Send">➤</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" id="about">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <img src="/static/logo 1.PNG" alt="FoodieBot">
+      <h3>FoodieBot</h3>
+      <p>FoodieBot is a smart AI-powered food recipe website that helps you discover delicious recipes from around the world.</p>
+      <div class="social-links"><a href="#">📘</a><a href="#">📷</a><a href="#">🦅</a><a href="#">📺</a></div>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="/">Home</a><a href="/categories">Categories</a>
+      <a href="/recipes">Recipes</a><a href="/cuisines">Cuisines</a>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>📧 hello@foodiebot.in</p><p>📍 India</p><p>📞 +91 1234567890</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 FoodieBot. All Rights Reserved.</p>
+    <p>BCA Academic Project</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recipes | FoodieBot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="loading-screen" id="loadingScreen">
+  <div class="loader"><span class="chef-hat">👨‍🍳</span><div class="loading-text">FoodieBot</div><div class="loading-bar"><div class="loading-bar-inner"></div></div></div>
+</div>
+<header class="navbar" id="navbar">
+  <div class="nav-left"><img src="/static/logo 1.PNG" alt="FoodieBot" class="logo-img"><span class="logo-text">FoodieBot</span></div>
+  <div class="nav-center"><div class="search-container"><input type="text" id="navSearch" placeholder="Search recipes..."><span class="search-icon">🔍</span></div></div>
+  <nav class="nav-right">
+    <a href="/">Home</a><a href="/categories">Categories</a>
+    <a href="/recipes" class="active-link">Recipes</a><a href="/cuisines">Cuisines</a>
+    <a href="#about">About</a><a href="/profile" class="profile-link"><span>👤</span> Profile</a>
+  </nav>
+  <button class="mobile-menu-toggle" id="mobileMenuToggle"><span></span><span></span><span></span></button>
+</header>
+
+<section class="recipes-hero">
+  <div class="recipes-hero-content">
+    <h1 class="page-title">Our Recipe Collection</h1>
+    <p class="page-subtitle">Discover delicious recipes for every taste and occasion</p>
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All Recipes</button>
+      <button class="filter-btn" data-filter="vegetarian">🥗 Vegetarian</button>
+      <button class="filter-btn" data-filter="non-veg">🍗 Non-Veg</button>
+      <button class="filter-btn" data-filter="starters">🍤 Starters</button>
+    </div>
+  </div>
+</section>
+
+<section class="recipes-section">
+  <div class="container">
+    <div class="recipe-category">
+      <h2 class="category-heading">🥗 Vegetarian Delights</h2>
+      <div class="recipes-grid">
+        <div class="recipe-card" data-category="vegetarian">
+          <div class="recipe-image-wrapper"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600" alt="Greek Salad" loading="lazy"><span class="recipe-badge veg">VEG</span><div class="recipe-overlay"><button class="view-recipe-btn">View Recipe</button></div></div>
+          <div class="recipe-info"><h3 class="recipe-title">Fresh Greek Salad</h3><p class="recipe-description">Refreshing Mediterranean salad with crisp vegetables</p><div class="recipe-meta"><span class="meta-item">⏱️ 15 min</span><span class="meta-item">👥 4</span><span class="meta-item">📊 Easy</span></div></div>
+        </div>
+        <div class="recipe-card" data-category="vegetarian">
+          <div class="recipe-image-wrapper"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Veggie Pizza" loading="lazy"><span class="recipe-badge veg">VEG</span><div class="recipe-overlay"><button class="view-recipe-btn">View Recipe</button></div></div>
+          <div class="recipe-info"><h3 class="recipe-title">Classic Veggie Pizza</h3><p class="recipe-description">Wood-fired pizza with fresh vegetables and mozzarella</p><div class="recipe-meta"><span class="meta-item">⏱️ 30 min</span><span class="meta-item">👥 2</span><span class="meta-item">📊 Medium</span></div></div>
+        </div>
+        <div class="recipe-card" data-category="vegetarian">
+          <div class="recipe-image-wrapper"><img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600" alt="Paneer Tikka" loading="lazy"><span class="recipe-badge veg">VEG</span><div class="recipe-overlay"><button class="view-recipe-btn">View Recipe</button></div></div>
+          <div class="recipe-info"><h3 class="recipe-title">Spicy Paneer Tikka</h3><p class="recipe-description">Grilled cottage cheese in aromatic spices</p><div class="recipe-meta"><span class="meta-item">⏱️ 25 min</span><span class="meta-item">👥 3</span><span class="meta-item">📊 Medium</span></div></div>
+        </div>
+        <div class="recipe-card" data-category="vegetarian">
+          <div class="recipe-image-wrapper"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Buddha Bowl" loading="lazy"><span class="recipe-badge veg">VEG</span><div class="recipe-overlay"><button class="view-recipe-btn">View Recipe</button></div></div>
+          <div class="recipe-info"><h3 class="recipe-title">Healthy Buddha Bowl</h3><p class="recipe-description">Nutritious bowl with quinoa, avocado and veggies</p><div class="recipe-meta"><span class="meta-item">⏱️ 20 min</span><span class="meta-item">👥 2</span><span class="meta-item">📊 Easy</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-category">
+      <h2 class="category-heading">🍗 Non-Vegetarian Specials</h2>
+      <div class="recipes-grid">
+        <div class="recipe-card" data-category="non-veg">
+          <div class="recipe-image-wrapper"><img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600" alt="Grilled Chicken" loading="lazy"><span class="recipe-badge non-veg">NON-VEG</span><div class="recipe-overlay"><button class="view-recipe-btn">View Recipe</button></div></div>
+          <div class="recipe-info"><h3 class="recipe-title">Grilled Chicken Breast</h3><p class="recipe-description">Tender chicken marinated in herbs and spices</p><div class="recipe-meta"><span class="meta-item">⏱️ 35 min</span><span class="meta-item">👥 4</span><span class="meta-item">📊 Easy</span></div></div>
+        </div>
+        <div class="recipe-card" data-category="non-veg">
+          <div class="recipe-image-wrapper"><img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600" alt="Butter Chicken" loading="lazy"><span class="recipe-badge non-veg">NON-VEG</span><div class="recipe-overlay"><button class="view-recipe-btn">View Recipe</button></div></div>
+          <div class="recipe-info"><h3 class="recipe-title">Creamy Butter Chicken</h3><p class="recipe-description">Rich and creamy North Indian delicacy</p><div class="recipe-meta"><span class="meta-item">⏱️ 45 min</span><span class="meta-item">👥 4</span><span class="meta-item">📊 Medium</span></div></div>
+        </div>
+        <div class="recipe-card" data-category="non-veg">
+          <div class="recipe-image-wrapper"><img src="https://images.unsplash.com/photo-1626508035297-0a5b3d9c5ca9?w=600" alt="Fish Fry" loading="lazy"><span class="recipe-badge non-veg">NON-VEG</span><div class="recipe-overlay"><button class="view-recipe-btn">View Recipe</button></div></div>
+          <div class="recipe-info"><h3 class="recipe-title">Crispy Fish Fry</h3><p class="recipe-description">Golden fried fish with tangy spices</p><div class="recipe-meta"><span class="meta-item">⏱️ 30 min</span><span class="meta-item">👥 3</span><span class="meta-item">📊 Easy</span></div></div>
+        </div>
+        <div class="recipe-card" data-category="non-veg">
+          <div class="recipe-image-wrapper"><img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=600" alt="Mutton Rogan Josh" loading="lazy"><span class="recipe-badge non-veg">NON-VEG</span><div class="recipe-overlay"><button class="view-recipe-btn">View Recipe</button></div></div>
+          <div class="recipe-info"><h3 class="recipe-title">Mutton Rogan Josh</h3><p class="recipe-description">Slow-cooked aromatic lamb curry</p><div class="recipe-meta"><span class="meta-item">⏱️ 90 min</span><span class="meta-item">👥 5</span><span class="meta-item">📊 Hard</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-category">
+      <h2 class="category-heading">🍤 Delicious Starters</h2>
+      <div class="recipes-grid">
+        <div class="recipe-card" data-category="starters">
+          <div class="recipe-image-wrapper"><img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600" alt="Spring Rolls" loading="lazy"><span class="recipe-badge starters">STARTER</span><div class="recipe-overlay"><button class="view-recipe-btn">View Recipe</button></div></div>
+          <div class="recipe-info"><h3 class="recipe-title">Crispy Spring Rolls</h3><p class="recipe-description">Crunchy rolls filled with fresh vegetables</p><div class="recipe-meta"><span class="meta-item">⏱️ 25 min</span><span class="meta-item">👥 6</span><span class="meta-item">📊 Easy</span></div></div>
+        </div>
+        <div class="recipe-card" data-category="starters">
+          <div class="recipe-image-wrapper"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600" alt="Samosa" loading="lazy"><span class="recipe-badge starters">STARTER</span><div class="recipe-overlay"><button class="view-recipe-btn">View Recipe</button></div></div>
+          <div class="recipe-info"><h3 class="recipe-title">Golden Samosa</h3><p class="recipe-description">Classic Indian snack with spiced potato filling</p><div class="recipe-meta"><span class="meta-item">⏱️ 40 min</span><span class="meta-item">👥 8</span><span class="meta-item">📊 Medium</span></div></div>
+        </div>
+        <div class="recipe-card" data-category="starters">
+          <div class="recipe-image-wrapper"><img src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=600" alt="Wings" loading="lazy"><span class="recipe-badge starters">STARTER</span><div class="recipe-overlay"><button class="view-recipe-btn">View Recipe</button></div></div>
+          <div class="recipe-info"><h3 class="recipe-title">Spicy Buffalo Wings</h3><p class="recipe-description">Crispy chicken wings with tangy sauce</p><div class="recipe-meta"><span class="meta-item">⏱️ 35 min</span><span class="meta-item">👥 4</span><span class="meta-item">📊 Easy</span></div></div>
+        </div>
+        <div class="recipe-card" data-category="starters">
+          <div class="recipe-image-wrapper"><img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=600" alt="Momos" loading="lazy"><span class="recipe-badge starters">STARTER</span><div class="recipe-overlay"><button class="view-recipe-btn">View Recipe</button></div></div>
+          <div class="recipe-info"><h3 class="recipe-title">Steamed Momos</h3><p class="recipe-description">Himalayan dumplings with savory filling</p><div class="recipe-meta"><span class="meta-item">⏱️ 30 min</span><span class="meta-item">👥 6</span><span class="meta-item">📊 Medium</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="about">
+  <div class="footer-container">
+    <div class="footer-brand"><img src="/static/logo 1.PNG" alt="FoodieBot"><h3>FoodieBot</h3><p>Smart food recipe website powered by AI.</p><div class="social-links"><a href="#">📘</a><a href="#">📷</a><a href="#">🦅</a><a href="#">📺</a></div></div>
+    <div class="footer-links"><h4>Quick Links</h4><a href="/">Home</a><a href="/categories">Categories</a><a href="/recipes">Recipes</a><a href="/cuisines">Cuisines</a></div>
+    <div class="footer-contact"><h4>Contact</h4><p>📧 hello@foodiebot.in</p><p>📍 India</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 FoodieBot. All Rights Reserved.</p><p>BCA Academic Project</p></div>
+</footer>
+<button class="back-to-top" id="backToTop">↑</button>
+<script src="/static/script.js"></script>
+</body>
+</html>

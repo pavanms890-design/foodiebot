@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cuisines | FoodieBot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="loading-screen" id="loadingScreen">
+  <div class="loader"><span class="chef-hat">👨‍🍳</span><div class="loading-text">FoodieBot</div><div class="loading-bar"><div class="loading-bar-inner"></div></div></div>
+</div>
+<header class="navbar" id="navbar">
+  <div class="nav-left"><img src="/static/logo 1.PNG" alt="FoodieBot" class="logo-img"><span class="logo-text">FoodieBot</span></div>
+  <div class="nav-center"><div class="search-container"><input type="text" id="navSearch" placeholder="Search recipes..."><span class="search-icon">🔍</span></div></div>
+  <nav class="nav-right">
+    <a href="/">Home</a><a href="/categories">Categories</a>
+    <a href="/recipes">Recipes</a><a href="/cuisines" class="active-link">Cuisines</a>
+    <a href="#about">About</a><a href="/profile" class="profile-link"><span>👤</span> Profile</a>
+  </nav>
+  <button class="mobile-menu-toggle" id="mobileMenuToggle"><span></span><span></span><span></span></button>
+</header>
+
+<section class="cuisines-hero">
+  <div><h1 class="page-title">World Cuisines</h1><p class="page-subtitle">Explore authentic flavors from around the globe</p></div>
+</section>
+
+<section class="cuisines-section">
+  <div class="container">
+    <div class="cuisines-grid">
+      <div class="cuisine-card" data-cuisine="indian">
+        <img class="card-img" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800" alt="Indian">
+        <div class="cuisine-overlay"></div>
+        <div class="cuisine-content">
+          <span class="cuisine-flag">🇮🇳</span>
+          <h2 class="cuisine-name">Indian</h2>
+          <p class="cuisine-desc">Rich spices, aromatic curries and diverse regional flavors</p>
+          <div class="category-count">10 Recipes</div>
+          <br><button class="cuisine-explore-btn">Explore →</button>
+        </div>
+      </div>
+      <div class="cuisine-card" data-cuisine="italian">
+        <img class="card-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800" alt="Italian">
+        <div class="cuisine-overlay"></div>
+        <div class="cuisine-content">
+          <span class="cuisine-flag">🇮🇹</span>
+          <h2 class="cuisine-name">Italian</h2>
+          <p class="cuisine-desc">Pizza, pasta, risotto and the Mediterranean spirit</p>
+          <div class="category-count">4 Recipes</div>
+          <br><button class="cuisine-explore-btn">Explore →</button>
+        </div>
+      </div>
+      <div class="cuisine-card" data-cuisine="chinese">
+        <img class="card-img" src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=800" alt="Chinese">
+        <div class="cuisine-overlay"></div>
+        <div class="cuisine-content">
+          <span class="cuisine-flag">🇨🇳</span>
+          <h2 class="cuisine-name">Chinese</h2>
+          <p class="cuisine-desc">Stir-fries, dumplings, noodles and bold sauces</p>
+          <div class="category-count">4 Recipes</div>
+          <br><button class="cuisine-explore-btn">Explore →</button>
+        </div>
+      </div>
+      <div class="cuisine-card" data-cuisine="mexican">
+        <img class="card-img" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800" alt="Mexican">
+        <div class="cuisine-overlay"></div>
+        <div class="cuisine-content">
+          <span class="cuisine-flag">🇲🇽</span>
+          <h2 class="cuisine-name">Mexican</h2>
+          <p class="cuisine-desc">Vibrant colors, bold spices and street-food magic</p>
+          <div class="category-count">3 Recipes</div>
+          <br><button class="cuisine-explore-btn">Explore →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="about">
+  <div class="footer-container">
+    <div class="footer-brand"><img src="/static/logo 1.PNG" alt="FoodieBot"><h3>FoodieBot</h3><p>Smart food recipe website powered by AI.</p><div class="social-links"><a href="#">📘</a><a href="#">📷</a><a href="#">🦅</a><a href="#">📺</a></div></div>
+    <div class="footer-links"><h4>Quick Links</h4><a href="/">Home</a><a href="/categories">Categories</a><a href="/recipes">Recipes</a><a href="/cuisines">Cuisines</a></div>
+    <div class="footer-contact"><h4>Contact</h4><p>📧 hello@foodiebot.in</p><p>📍 India</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 FoodieBot. All Rights Reserved.</p><p>BCA Academic Project</p></div>
+</footer>
+<button class="back-to-top" id="backToTop">↑</button>
+<script src="/static/script.js"></script>
+</body>
+</html>
